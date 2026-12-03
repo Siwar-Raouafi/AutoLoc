@@ -1,5 +1,7 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -34,12 +36,14 @@ public class Contrat {
     private boolean valide;
 
     // 1 Contrat -> 1 Reservation (côté propriétaire)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ToString.Exclude
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_reservation", nullable = false, unique = true)
+    @JoinColumn(name = "id_reservation", unique = true)
     private Reservation reservation;
 
     // 1 Contrat -> N Paiement
+    @JsonIgnore
     @ToString.Exclude
     @OneToMany(mappedBy = "contrat", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Paiement> paiements = new ArrayList<>();

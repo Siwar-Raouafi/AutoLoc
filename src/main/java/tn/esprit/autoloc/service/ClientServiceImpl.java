@@ -5,6 +5,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Client;
+import tn.esprit.autoloc.dto.ClientDTO;
+import tn.esprit.autoloc.mapper.ClientMapper;
 import tn.esprit.autoloc.repository.IClientRepository;
 
 import java.util.List;
@@ -14,43 +16,48 @@ import java.util.List;
 public class ClientServiceImpl implements IClientService {
 
     private final IClientRepository clientRepository;
+    private final ClientMapper clientMapper;
 
     @Override
     @Transactional
-    public Client ajouterClient(Client client) {
-        return clientRepository.save(client);
+    public ClientDTO ajouterClient(Client client) {
+        return clientMapper.toDto(clientRepository.save(client));
     }
 
     @Override
     @Transactional
-    public Client modifierClient(Long idClient, Client client) {
-        Client existant = recupererClient(idClient);
+    public ClientDTO modifierClient(Long idClient, Client client) {
+        Client existant = findClientEntity(idClient);
         existant.setNom(client.getNom());
         existant.setPrenom(client.getPrenom());
         existant.setEmail(client.getEmail());
         existant.setTelephone(client.getTelephone());
         existant.setNumPermis(client.getNumPermis());
         existant.setDateInscription(client.getDateInscription());
-        return clientRepository.save(existant);
+        return clientMapper.toDto(clientRepository.save(existant));
     }
 
     @Override
     @Transactional(readOnly = true)
-    public Client recupererClient(Long idClient) {
-        return clientRepository.findById(idClient)
-                .orElseThrow(() -> new EntityNotFoundException("Client introuvable : " + idClient));
+    public ClientDTO recupererClient(Long idClient) {
+        return clientMapper.toDto(findClientEntity(idClient));
     }
 
     @Override
     @Transactional(readOnly = true)
-    public List<Client> recupererTousLesClients() {
-        return clientRepository.findAll();
+    public List<ClientDTO> recupererTousLesClients() {
+        return clientMapper.toDtoList(clientRepository.findAll());
     }
 
     @Override
     @Transactional
     public void supprimerClient(Long idClient) {
-        recupererClient(idClient);
+        findClientEntity(idClient);
         clientRepository.deleteById(idClient);
+    }
+
+    private Client findClientEntity(Long idClient) {
+        return clientRepository.findById(idClient)
+                .orElseThrow(() -> new EntityNotFoundException("Client introuvable : " + idClient));
     }
 }

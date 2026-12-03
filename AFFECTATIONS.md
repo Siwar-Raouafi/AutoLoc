@@ -43,3 +43,31 @@ Ce document résume les ajouts et modifications effectués pour appliquer les **
   - `src/main/java/tn/esprit/autoloc/domain/Reservation.java`
   - `src/main/java/tn/esprit/autoloc/domain/Contrat.java`
   - `src/main/java/tn/esprit/autoloc/domain/Paiement.java`
+
+---
+
+## 4. Passage aux DTOs avec MapStruct (sur tout le projet)
+
+Toutes les réponses des contrôleurs REST (les 9 contrôleurs CRUD + `AffectationRestController`) retournent désormais des **DTOs** à la place des entités JPA.
+
+### Configuration (`pom.xml`)
+- Ajout de `org.mapstruct:mapstruct` (`1.5.5.Final`) et `org.mapstruct:mapstruct-processor` (`1.5.5.Final`).
+- Ajout de `org.projectlombok:lombok-mapstruct-binding` (`0.2.0`) dans `maven-compiler-plugin`.
+
+### DTOs créés (`src/main/java/tn/esprit/autoloc/dto/`)
+- `AgenceDTO.java`
+- `ClientDTO.java` *(champ sensible `numPermis` masqué)*
+- `ContratDTO.java`
+- `EmployeDTO.java`
+- `EquipementDTO.java`
+- `MaintenanceDTO.java`
+- `PaiementDTO.java`
+- `ReservationDTO.java`
+- `VehiculeDTO.java`
+
+### Mappers MapStruct créés (`src/main/java/tn/esprit/autoloc/mapper/`)
+- `AgenceMapper.java`, `ClientMapper.java`, `ContratMapper.java`, `EmployeMapper.java`, `EquipementMapper.java`, `MaintenanceMapper.java`, `PaiementMapper.java`, `ReservationMapper.java`, `VehiculeMapper.java` (`@Mapper(componentModel = "spring")`).
+
+### Services et Contrôleurs mis à jour
+- Toutes les interfaces et implémentations de services (`I*Service`, `*ServiceImpl`, `IAffectationService`, `AffectationServiceImpl`) convertissent les entités via les mappers et retournent des DTOs.
+- Tous les contrôleurs REST (`*RestController`) exposent uniquement des DTOs en réponse.

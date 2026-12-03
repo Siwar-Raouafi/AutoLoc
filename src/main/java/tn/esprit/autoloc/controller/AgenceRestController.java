@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.dto.AgenceDTO;
 import tn.esprit.autoloc.service.IAgenceService;
 
 import java.util.List;
@@ -21,25 +22,25 @@ public class AgenceRestController {
 
     @Operation(description = "Ajouter une nouvelle agence")
     @PostMapping
-    public ResponseEntity<Agence> ajouter(@RequestBody Agence agence) {
+    public ResponseEntity<AgenceDTO> ajouter(@RequestBody Agence agence) {
         return ResponseEntity.status(HttpStatus.CREATED).body(agenceService.ajouterAgence(agence));
     }
 
     @Operation(description = "Récupérer toutes les agences")
     @GetMapping
-    public List<Agence> recupererTous() {
+    public List<AgenceDTO> recupererTous() {
         return agenceService.recupererToutesLesAgences();
     }
 
     @Operation(description = "Récupérer une agence par son identifiant")
     @GetMapping("/{id}")
-    public Agence recuperer(@PathVariable Long id) {
+    public AgenceDTO recuperer(@PathVariable Long id) {
         return agenceService.recupererAgence(id);
     }
 
     @Operation(description = "Modifier une agence existante")
     @PutMapping("/{id}")
-    public Agence modifier(@PathVariable Long id, @RequestBody Agence agence) {
+    public AgenceDTO modifier(@PathVariable Long id, @RequestBody Agence agence) {
         return agenceService.modifierAgence(id, agence);
     }
 

@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Reservation;
+import tn.esprit.autoloc.dto.ReservationDTO;
 import tn.esprit.autoloc.service.IReservationService;
 
 import java.util.List;
@@ -21,25 +22,25 @@ public class ReservationRestController {
 
     @Operation(description = "Ajouter une nouvelle réservation")
     @PostMapping
-    public ResponseEntity<Reservation> ajouter(@RequestBody Reservation reservation) {
+    public ResponseEntity<ReservationDTO> ajouter(@RequestBody Reservation reservation) {
         return ResponseEntity.status(HttpStatus.CREATED).body(reservationService.ajouterReservation(reservation));
     }
 
     @Operation(description = "Récupérer toutes les réservations")
     @GetMapping
-    public List<Reservation> recupererTous() {
+    public List<ReservationDTO> recupererTous() {
         return reservationService.recupererToutesLesReservations();
     }
 
     @Operation(description = "Récupérer une réservation par son identifiant")
     @GetMapping("/{id}")
-    public Reservation recuperer(@PathVariable Long id) {
+    public ReservationDTO recuperer(@PathVariable Long id) {
         return reservationService.recupererReservation(id);
     }
 
     @Operation(description = "Modifier une réservation existante")
     @PutMapping("/{id}")
-    public Reservation modifier(@PathVariable Long id, @RequestBody Reservation reservation) {
+    public ReservationDTO modifier(@PathVariable Long id, @RequestBody Reservation reservation) {
         return reservationService.modifierReservation(id, reservation);
     }
 

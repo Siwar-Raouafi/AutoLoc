@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Client;
+import tn.esprit.autoloc.dto.ClientDTO;
 import tn.esprit.autoloc.service.IClientService;
 
 import java.util.List;
@@ -21,25 +22,25 @@ public class ClientRestController {
 
     @Operation(description = "Ajouter un nouveau client")
     @PostMapping
-    public ResponseEntity<Client> ajouter(@RequestBody Client client) {
+    public ResponseEntity<ClientDTO> ajouter(@RequestBody Client client) {
         return ResponseEntity.status(HttpStatus.CREATED).body(clientService.ajouterClient(client));
     }
 
     @Operation(description = "Récupérer tous les clients")
     @GetMapping
-    public List<Client> recupererTous() {
+    public List<ClientDTO> recupererTous() {
         return clientService.recupererTousLesClients();
     }
 
     @Operation(description = "Récupérer un client par son identifiant")
     @GetMapping("/{id}")
-    public Client recuperer(@PathVariable Long id) {
+    public ClientDTO recuperer(@PathVariable Long id) {
         return clientService.recupererClient(id);
     }
 
     @Operation(description = "Modifier un client existant")
     @PutMapping("/{id}")
-    public Client modifier(@PathVariable Long id, @RequestBody Client client) {
+    public ClientDTO modifier(@PathVariable Long id, @RequestBody Client client) {
         return clientService.modifierClient(id, client);
     }
 

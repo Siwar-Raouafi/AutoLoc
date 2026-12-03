@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Paiement;
+import tn.esprit.autoloc.dto.PaiementDTO;
 import tn.esprit.autoloc.service.IPaiementService;
 
 import java.util.List;
@@ -21,25 +22,25 @@ public class PaiementRestController {
 
     @Operation(description = "Ajouter un nouveau paiement")
     @PostMapping
-    public ResponseEntity<Paiement> ajouter(@RequestBody Paiement paiement) {
+    public ResponseEntity<PaiementDTO> ajouter(@RequestBody Paiement paiement) {
         return ResponseEntity.status(HttpStatus.CREATED).body(paiementService.ajouterPaiement(paiement));
     }
 
     @Operation(description = "Récupérer tous les paiements")
     @GetMapping
-    public List<Paiement> recupererTous() {
+    public List<PaiementDTO> recupererTous() {
         return paiementService.recupererTousLesPaiements();
     }
 
     @Operation(description = "Récupérer un paiement par son identifiant")
     @GetMapping("/{id}")
-    public Paiement recuperer(@PathVariable Long id) {
+    public PaiementDTO recuperer(@PathVariable Long id) {
         return paiementService.recupererPaiement(id);
     }
 
     @Operation(description = "Modifier un paiement existant")
     @PutMapping("/{id}")
-    public Paiement modifier(@PathVariable Long id, @RequestBody Paiement paiement) {
+    public PaiementDTO modifier(@PathVariable Long id, @RequestBody Paiement paiement) {
         return paiementService.modifierPaiement(id, paiement);
     }
 

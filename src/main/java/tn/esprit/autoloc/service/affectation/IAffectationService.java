@@ -1,51 +1,51 @@
 package tn.esprit.autoloc.service.affectation;
 
-import tn.esprit.autoloc.domain.Contrat;
-import tn.esprit.autoloc.domain.Employe;
-import tn.esprit.autoloc.domain.Maintenance;
-import tn.esprit.autoloc.domain.Paiement;
-import tn.esprit.autoloc.domain.Reservation;
-import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.dto.ContratDTO;
+import tn.esprit.autoloc.dto.EmployeDTO;
+import tn.esprit.autoloc.dto.MaintenanceDTO;
+import tn.esprit.autoloc.dto.PaiementDTO;
+import tn.esprit.autoloc.dto.ReservationDTO;
+import tn.esprit.autoloc.dto.VehiculeDTO;
 
 public interface IAffectationService {
 
     // Employe <-> Agence (@ManyToOne)
-    Employe affecterEmploye(Long idEmploye, Long idAgence);
+    EmployeDTO affecterEmploye(Long idEmploye, Long idAgence);
 
-    Employe desaffecterEmploye(Long idEmploye);
+    EmployeDTO desaffecterEmploye(Long idEmploye);
 
     // Vehicule <-> Agence (@ManyToOne)
-    Vehicule affecterVehicule(Long idVehicule, Long idAgence);
+    VehiculeDTO affecterVehicule(Long idVehicule, Long idAgence);
 
-    Vehicule desaffecterVehicule(Long idVehicule);
+    VehiculeDTO desaffecterVehicule(Long idVehicule);
 
     // Vehicule <-> Equipement (@ManyToMany)
-    Vehicule affecterEquipement(Long idVehicule, Long idEquipement);
+    VehiculeDTO affecterEquipement(Long idVehicule, Long idEquipement);
 
-    Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement);
+    VehiculeDTO desaffecterEquipement(Long idVehicule, Long idEquipement);
 
     // Maintenance <-> Vehicule (@ManyToOne)
-    Maintenance affecterMaintenanceVehicule(Long idMaintenance, Long idVehicule);
+    MaintenanceDTO affecterMaintenanceVehicule(Long idMaintenance, Long idVehicule);
 
-    Maintenance desaffecterMaintenanceVehicule(Long idMaintenance);
+    MaintenanceDTO desaffecterMaintenanceVehicule(Long idMaintenance);
 
     // Reservation <-> Client (@ManyToOne)
-    Reservation affecterReservationClient(Long idReservation, Long idClient);
+    ReservationDTO affecterReservationClient(Long idReservation, Long idClient);
 
-    Reservation desaffecterReservationClient(Long idReservation);
+    ReservationDTO desaffecterReservationClient(Long idReservation);
 
     // Reservation <-> Vehicule (@ManyToOne)
-    Reservation affecterReservationVehicule(Long idReservation, Long idVehicule);
+    ReservationDTO affecterReservationVehicule(Long idReservation, Long idVehicule);
 
-    Reservation desaffecterReservationVehicule(Long idReservation);
+    ReservationDTO desaffecterReservationVehicule(Long idReservation);
 
     // Contrat <-> Reservation (@OneToOne)
-    Contrat affecterContratReservation(Long idContrat, Long idReservation);
+    ContratDTO affecterContratReservation(Long idContrat, Long idReservation);
 
-    Contrat desaffecterContratReservation(Long idContrat);
+    ContratDTO desaffecterContratReservation(Long idContrat);
 
     // Paiement <-> Contrat (@ManyToOne)
-    Paiement affecterPaiementContrat(Long idPaiement, Long idContrat);
+    PaiementDTO affecterPaiementContrat(Long idPaiement, Long idContrat);
 
-    Paiement desaffecterPaiementContrat(Long idPaiement);
+    PaiementDTO desaffecterPaiementContrat(Long idPaiement);
 }

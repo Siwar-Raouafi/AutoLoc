@@ -1,12 +1,18 @@
 package tn.esprit.autoloc.service;
 
 import tn.esprit.autoloc.domain.Paiement;
+import tn.esprit.autoloc.dto.PaiementDTO;
+
 import java.util.List;
 
 public interface IPaiementService {
-    Paiement ajouterPaiement(Paiement paiement);
-    Paiement modifierPaiement(Long idPaiement, Paiement paiement);
-    Paiement recupererPaiement(Long idPaiement);
-    List<Paiement> recupererTousLesPaiements();
+    PaiementDTO ajouterPaiement(Paiement paiement);
+
+    PaiementDTO modifierPaiement(Long idPaiement, Paiement paiement);
+
+    PaiementDTO recupererPaiement(Long idPaiement);
+
+    List<PaiementDTO> recupererTousLesPaiements();
+
     void supprimerPaiement(Long idPaiement);
 }

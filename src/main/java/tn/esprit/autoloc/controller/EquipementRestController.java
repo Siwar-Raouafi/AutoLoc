@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.dto.EquipementDTO;
 import tn.esprit.autoloc.service.IEquipementService;
 
 import java.util.List;
@@ -21,25 +22,25 @@ public class EquipementRestController {
 
     @Operation(description = "Ajouter un nouvel équipement")
     @PostMapping
-    public ResponseEntity<Equipement> ajouter(@RequestBody Equipement equipement) {
+    public ResponseEntity<EquipementDTO> ajouter(@RequestBody Equipement equipement) {
         return ResponseEntity.status(HttpStatus.CREATED).body(equipementService.ajouterEquipement(equipement));
     }
 
     @Operation(description = "Récupérer tous les équipements")
     @GetMapping
-    public List<Equipement> recupererTous() {
+    public List<EquipementDTO> recupererTous() {
         return equipementService.recupererTousLesEquipements();
     }
 
     @Operation(description = "Récupérer un équipement par son identifiant")
     @GetMapping("/{id}")
-    public Equipement recuperer(@PathVariable Long id) {
+    public EquipementDTO recuperer(@PathVariable Long id) {
         return equipementService.recupererEquipement(id);
     }
 
     @Operation(description = "Modifier un équipement existant")
     @PutMapping("/{id}")
-    public Equipement modifier(@PathVariable Long id, @RequestBody Equipement equipement) {
+    public EquipementDTO modifier(@PathVariable Long id, @RequestBody Equipement equipement) {
         return equipementService.modifierEquipement(id, equipement);
     }
 

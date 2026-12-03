@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Contrat;
+import tn.esprit.autoloc.dto.ContratDTO;
 import tn.esprit.autoloc.service.IContratService;
 
 import java.util.List;
@@ -21,25 +22,25 @@ public class ContratRestController {
 
     @Operation(description = "Ajouter un nouveau contrat")
     @PostMapping
-    public ResponseEntity<Contrat> ajouter(@RequestBody Contrat contrat) {
+    public ResponseEntity<ContratDTO> ajouter(@RequestBody Contrat contrat) {
         return ResponseEntity.status(HttpStatus.CREATED).body(contratService.ajouterContrat(contrat));
     }
 
     @Operation(description = "Récupérer tous les contrats")
     @GetMapping
-    public List<Contrat> recupererTous() {
+    public List<ContratDTO> recupererTous() {
         return contratService.recupererTousLesContrats();
     }
 
     @Operation(description = "Récupérer un contrat par son identifiant")
     @GetMapping("/{id}")
-    public Contrat recuperer(@PathVariable Long id) {
+    public ContratDTO recuperer(@PathVariable Long id) {
         return contratService.recupererContrat(id);
     }
 
     @Operation(description = "Modifier un contrat existant")
     @PutMapping("/{id}")
-    public Contrat modifier(@PathVariable Long id, @RequestBody Contrat contrat) {
+    public ContratDTO modifier(@PathVariable Long id, @RequestBody Contrat contrat) {
         return contratService.modifierContrat(id, contrat);
     }
 

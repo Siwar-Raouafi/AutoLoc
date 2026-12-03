@@ -5,6 +5,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.dto.EquipementDTO;
+import tn.esprit.autoloc.mapper.EquipementMapper;
 import tn.esprit.autoloc.repository.IEquipementRepository;
 
 import java.util.List;
@@ -14,38 +16,43 @@ import java.util.List;
 public class EquipementServiceImpl implements IEquipementService {
 
     private final IEquipementRepository equipementRepository;
+    private final EquipementMapper equipementMapper;
 
     @Override
     @Transactional
-    public Equipement ajouterEquipement(Equipement equipement) {
-        return equipementRepository.save(equipement);
+    public EquipementDTO ajouterEquipement(Equipement equipement) {
+        return equipementMapper.toDto(equipementRepository.save(equipement));
     }
 
     @Override
     @Transactional
-    public Equipement modifierEquipement(Long idEquipement, Equipement equipement) {
-        Equipement existant = recupererEquipement(idEquipement);
+    public EquipementDTO modifierEquipement(Long idEquipement, Equipement equipement) {
+        Equipement existant = findEquipementEntity(idEquipement);
         existant.setLibelle(equipement.getLibelle());
-        return equipementRepository.save(existant);
+        return equipementMapper.toDto(equipementRepository.save(existant));
     }
 
     @Override
     @Transactional(readOnly = true)
-    public Equipement recupererEquipement(Long idEquipement) {
-        return equipementRepository.findById(idEquipement)
-                .orElseThrow(() -> new EntityNotFoundException("Equipement introuvable : " + idEquipement));
+    public EquipementDTO recupererEquipement(Long idEquipement) {
+        return equipementMapper.toDto(findEquipementEntity(idEquipement));
     }
 
     @Override
     @Transactional(readOnly = true)
-    public List<Equipement> recupererTousLesEquipements() {
-        return equipementRepository.findAll();
+    public List<EquipementDTO> recupererTousLesEquipements() {
+        return equipementMapper.toDtoList(equipementRepository.findAll());
     }
 
     @Override
     @Transactional
     public void supprimerEquipement(Long idEquipement) {
-        recupererEquipement(idEquipement);
+        findEquipementEntity(idEquipement);
         equipementRepository.deleteById(idEquipement);
+    }
+
+    private Equipement findEquipementEntity(Long idEquipement) {
+        return equipementRepository.findById(idEquipement)
+                .orElseThrow(() -> new EntityNotFoundException("Equipement introuvable : " + idEquipement));
     }
 }

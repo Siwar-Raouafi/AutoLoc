@@ -13,6 +13,18 @@ import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.domain.Paiement;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.dto.ContratDTO;
+import tn.esprit.autoloc.dto.EmployeDTO;
+import tn.esprit.autoloc.dto.MaintenanceDTO;
+import tn.esprit.autoloc.dto.PaiementDTO;
+import tn.esprit.autoloc.dto.ReservationDTO;
+import tn.esprit.autoloc.dto.VehiculeDTO;
+import tn.esprit.autoloc.mapper.ContratMapper;
+import tn.esprit.autoloc.mapper.EmployeMapper;
+import tn.esprit.autoloc.mapper.MaintenanceMapper;
+import tn.esprit.autoloc.mapper.PaiementMapper;
+import tn.esprit.autoloc.mapper.ReservationMapper;
+import tn.esprit.autoloc.mapper.VehiculeMapper;
 import tn.esprit.autoloc.repository.IAgenceRepository;
 import tn.esprit.autoloc.repository.IClientRepository;
 import tn.esprit.autoloc.repository.IContratRepository;
@@ -37,10 +49,17 @@ public class AffectationServiceImpl implements IAffectationService {
     private final IContratRepository contratRepository;
     private final IPaiementRepository paiementRepository;
 
+    private final EmployeMapper employeMapper;
+    private final VehiculeMapper vehiculeMapper;
+    private final MaintenanceMapper maintenanceMapper;
+    private final ReservationMapper reservationMapper;
+    private final ContratMapper contratMapper;
+    private final PaiementMapper paiementMapper;
+
     // 1. @ManyToOne : Employe <-> Agence
     @Override
     @Transactional
-    public Employe affecterEmploye(Long idEmploye, Long idAgence) {
+    public EmployeDTO affecterEmploye(Long idEmploye, Long idAgence) {
         Employe employe = findEmploye(idEmploye);
         Agence nouvelleAgence = findAgence(idAgence);
 
@@ -52,25 +71,25 @@ public class AffectationServiceImpl implements IAffectationService {
         if (nouvelleAgence.getEmployes().stream().noneMatch(e -> e.getIdEmploye().equals(idEmploye))) {
             nouvelleAgence.getEmployes().add(employe);
         }
-        return employeRepository.save(employe);
+        return employeMapper.toDto(employeRepository.save(employe));
     }
 
     @Override
     @Transactional
-    public Employe desaffecterEmploye(Long idEmploye) {
+    public EmployeDTO desaffecterEmploye(Long idEmploye) {
         Employe employe = findEmploye(idEmploye);
         Agence ancienneAgence = employe.getAgence();
         if (ancienneAgence != null) {
             ancienneAgence.getEmployes().removeIf(e -> e.getIdEmploye().equals(idEmploye));
             employe.setAgence(null);
         }
-        return employeRepository.save(employe);
+        return employeMapper.toDto(employeRepository.save(employe));
     }
 
     // 2. @ManyToOne : Vehicule <-> Agence
     @Override
     @Transactional
-    public Vehicule affecterVehicule(Long idVehicule, Long idAgence) {
+    public VehiculeDTO affecterVehicule(Long idVehicule, Long idAgence) {
         Vehicule vehicule = findVehicule(idVehicule);
         Agence nouvelleAgence = findAgence(idAgence);
 
@@ -82,25 +101,25 @@ public class AffectationServiceImpl implements IAffectationService {
         if (nouvelleAgence.getVehicules().stream().noneMatch(v -> v.getIdVehicule().equals(idVehicule))) {
             nouvelleAgence.getVehicules().add(vehicule);
         }
-        return vehiculeRepository.save(vehicule);
+        return vehiculeMapper.toDto(vehiculeRepository.save(vehicule));
     }
 
     @Override
     @Transactional
-    public Vehicule desaffecterVehicule(Long idVehicule) {
+    public VehiculeDTO desaffecterVehicule(Long idVehicule) {
         Vehicule vehicule = findVehicule(idVehicule);
         Agence ancienneAgence = vehicule.getAgence();
         if (ancienneAgence != null) {
             ancienneAgence.getVehicules().removeIf(v -> v.getIdVehicule().equals(idVehicule));
             vehicule.setAgence(null);
         }
-        return vehiculeRepository.save(vehicule);
+        return vehiculeMapper.toDto(vehiculeRepository.save(vehicule));
     }
 
     // 3. @ManyToMany : Vehicule <-> Equipement
     @Override
     @Transactional
-    public Vehicule affecterEquipement(Long idVehicule, Long idEquipement) {
+    public VehiculeDTO affecterEquipement(Long idVehicule, Long idEquipement) {
         Vehicule vehicule = findVehicule(idVehicule);
         Equipement equipement = findEquipement(idEquipement);
 
@@ -110,25 +129,25 @@ public class AffectationServiceImpl implements IAffectationService {
         if (equipement.getVehicules().stream().noneMatch(v -> v.getIdVehicule().equals(idVehicule))) {
             equipement.getVehicules().add(vehicule);
         }
-        return vehiculeRepository.save(vehicule);
+        return vehiculeMapper.toDto(vehiculeRepository.save(vehicule));
     }
 
     @Override
     @Transactional
-    public Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement) {
+    public VehiculeDTO desaffecterEquipement(Long idVehicule, Long idEquipement) {
         Vehicule vehicule = findVehicule(idVehicule);
         Equipement equipement = findEquipement(idEquipement);
 
         vehicule.getEquipements().removeIf(eq -> eq.getIdEquipement().equals(idEquipement));
         equipement.getVehicules().removeIf(v -> v.getIdVehicule().equals(idVehicule));
 
-        return vehiculeRepository.save(vehicule);
+        return vehiculeMapper.toDto(vehiculeRepository.save(vehicule));
     }
 
     // 4. @ManyToOne : Maintenance <-> Vehicule
     @Override
     @Transactional
-    public Maintenance affecterMaintenanceVehicule(Long idMaintenance, Long idVehicule) {
+    public MaintenanceDTO affecterMaintenanceVehicule(Long idMaintenance, Long idVehicule) {
         Maintenance maintenance = findMaintenance(idMaintenance);
         Vehicule nouveauVehicule = findVehicule(idVehicule);
 
@@ -140,25 +159,25 @@ public class AffectationServiceImpl implements IAffectationService {
         if (nouveauVehicule.getMaintenances().stream().noneMatch(m -> m.getIdMaintenance().equals(idMaintenance))) {
             nouveauVehicule.getMaintenances().add(maintenance);
         }
-        return maintenanceRepository.save(maintenance);
+        return maintenanceMapper.toDto(maintenanceRepository.save(maintenance));
     }
 
     @Override
     @Transactional
-    public Maintenance desaffecterMaintenanceVehicule(Long idMaintenance) {
+    public MaintenanceDTO desaffecterMaintenanceVehicule(Long idMaintenance) {
         Maintenance maintenance = findMaintenance(idMaintenance);
         Vehicule ancienVehicule = maintenance.getVehicule();
         if (ancienVehicule != null) {
             ancienVehicule.getMaintenances().removeIf(m -> m.getIdMaintenance().equals(idMaintenance));
             maintenance.setVehicule(null);
         }
-        return maintenanceRepository.save(maintenance);
+        return maintenanceMapper.toDto(maintenanceRepository.save(maintenance));
     }
 
     // 5. @ManyToOne : Reservation <-> Client
     @Override
     @Transactional
-    public Reservation affecterReservationClient(Long idReservation, Long idClient) {
+    public ReservationDTO affecterReservationClient(Long idReservation, Long idClient) {
         Reservation reservation = findReservation(idReservation);
         Client nouveauClient = clientRepository.findById(idClient)
                 .orElseThrow(() -> new EntityNotFoundException("Client introuvable : " + idClient));
@@ -171,25 +190,25 @@ public class AffectationServiceImpl implements IAffectationService {
         if (nouveauClient.getReservations().stream().noneMatch(r -> r.getIdReservation().equals(idReservation))) {
             nouveauClient.getReservations().add(reservation);
         }
-        return reservationRepository.save(reservation);
+        return reservationMapper.toDto(reservationRepository.save(reservation));
     }
 
     @Override
     @Transactional
-    public Reservation desaffecterReservationClient(Long idReservation) {
+    public ReservationDTO desaffecterReservationClient(Long idReservation) {
         Reservation reservation = findReservation(idReservation);
         Client ancienClient = reservation.getClient();
         if (ancienClient != null) {
             ancienClient.getReservations().removeIf(r -> r.getIdReservation().equals(idReservation));
             reservation.setClient(null);
         }
-        return reservationRepository.save(reservation);
+        return reservationMapper.toDto(reservationRepository.save(reservation));
     }
 
     // 6. @ManyToOne : Reservation <-> Vehicule
     @Override
     @Transactional
-    public Reservation affecterReservationVehicule(Long idReservation, Long idVehicule) {
+    public ReservationDTO affecterReservationVehicule(Long idReservation, Long idVehicule) {
         Reservation reservation = findReservation(idReservation);
         Vehicule nouveauVehicule = findVehicule(idVehicule);
 
@@ -201,25 +220,25 @@ public class AffectationServiceImpl implements IAffectationService {
         if (nouveauVehicule.getReservations().stream().noneMatch(r -> r.getIdReservation().equals(idReservation))) {
             nouveauVehicule.getReservations().add(reservation);
         }
-        return reservationRepository.save(reservation);
+        return reservationMapper.toDto(reservationRepository.save(reservation));
     }
 
     @Override
     @Transactional
-    public Reservation desaffecterReservationVehicule(Long idReservation) {
+    public ReservationDTO desaffecterReservationVehicule(Long idReservation) {
         Reservation reservation = findReservation(idReservation);
         Vehicule ancienVehicule = reservation.getVehicule();
         if (ancienVehicule != null) {
             ancienVehicule.getReservations().removeIf(r -> r.getIdReservation().equals(idReservation));
             reservation.setVehicule(null);
         }
-        return reservationRepository.save(reservation);
+        return reservationMapper.toDto(reservationRepository.save(reservation));
     }
 
     // 7. @OneToOne : Contrat <-> Reservation
     @Override
     @Transactional
-    public Contrat affecterContratReservation(Long idContrat, Long idReservation) {
+    public ContratDTO affecterContratReservation(Long idContrat, Long idReservation) {
         Contrat contrat = findContrat(idContrat);
         Reservation nouvelleReservation = findReservation(idReservation);
 
@@ -234,25 +253,25 @@ public class AffectationServiceImpl implements IAffectationService {
 
         contrat.setReservation(nouvelleReservation);
         nouvelleReservation.setContrat(contrat);
-        return contratRepository.save(contrat);
+        return contratMapper.toDto(contratRepository.save(contrat));
     }
 
     @Override
     @Transactional
-    public Contrat desaffecterContratReservation(Long idContrat) {
+    public ContratDTO desaffecterContratReservation(Long idContrat) {
         Contrat contrat = findContrat(idContrat);
         Reservation ancienneReservation = contrat.getReservation();
         if (ancienneReservation != null) {
             ancienneReservation.setContrat(null);
             contrat.setReservation(null);
         }
-        return contratRepository.save(contrat);
+        return contratMapper.toDto(contratRepository.save(contrat));
     }
 
     // 8. @ManyToOne : Paiement <-> Contrat
     @Override
     @Transactional
-    public Paiement affecterPaiementContrat(Long idPaiement, Long idContrat) {
+    public PaiementDTO affecterPaiementContrat(Long idPaiement, Long idContrat) {
         Paiement paiement = findPaiement(idPaiement);
         Contrat nouveauContrat = findContrat(idContrat);
 
@@ -264,19 +283,19 @@ public class AffectationServiceImpl implements IAffectationService {
         if (nouveauContrat.getPaiements().stream().noneMatch(p -> p.getIdPaiement().equals(idPaiement))) {
             nouveauContrat.getPaiements().add(paiement);
         }
-        return paiementRepository.save(paiement);
+        return paiementMapper.toDto(paiementRepository.save(paiement));
     }
 
     @Override
     @Transactional
-    public Paiement desaffecterPaiementContrat(Long idPaiement) {
+    public PaiementDTO desaffecterPaiementContrat(Long idPaiement) {
         Paiement paiement = findPaiement(idPaiement);
         Contrat ancienContrat = paiement.getContrat();
         if (ancienContrat != null) {
             ancienContrat.getPaiements().removeIf(p -> p.getIdPaiement().equals(idPaiement));
             paiement.setContrat(null);
         }
-        return paiementRepository.save(paiement);
+        return paiementMapper.toDto(paiementRepository.save(paiement));
     }
 
     private Employe findEmploye(Long idEmploye) {

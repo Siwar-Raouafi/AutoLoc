@@ -5,6 +5,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.dto.AgenceDTO;
+import tn.esprit.autoloc.mapper.AgenceMapper;
 import tn.esprit.autoloc.repository.IAgenceRepository;
 
 import java.util.List;
@@ -14,41 +16,46 @@ import java.util.List;
 public class AgenceServiceImpl implements IAgenceService {
 
     private final IAgenceRepository agenceRepository;
+    private final AgenceMapper agenceMapper;
 
     @Override
     @Transactional
-    public Agence ajouterAgence(Agence agence) {
-        return agenceRepository.save(agence);
+    public AgenceDTO ajouterAgence(Agence agence) {
+        return agenceMapper.toDto(agenceRepository.save(agence));
     }
 
     @Override
     @Transactional
-    public Agence modifierAgence(Long idAgence, Agence agence) {
-        Agence existante = recupererAgence(idAgence);
+    public AgenceDTO modifierAgence(Long idAgence, Agence agence) {
+        Agence existante = findAgenceEntity(idAgence);
         existante.setNom(agence.getNom());
         existante.setVille(agence.getVille());
         existante.setAdresse(agence.getAdresse());
         existante.setTelephone(agence.getTelephone());
-        return agenceRepository.save(existante);
+        return agenceMapper.toDto(agenceRepository.save(existante));
     }
 
     @Override
     @Transactional(readOnly = true)
-    public Agence recupererAgence(Long idAgence) {
-        return agenceRepository.findById(idAgence)
-                .orElseThrow(() -> new EntityNotFoundException("Agence introuvable : " + idAgence));
+    public AgenceDTO recupererAgence(Long idAgence) {
+        return agenceMapper.toDto(findAgenceEntity(idAgence));
     }
 
     @Override
     @Transactional(readOnly = true)
-    public List<Agence> recupererToutesLesAgences() {
-        return agenceRepository.findAll();
+    public List<AgenceDTO> recupererToutesLesAgences() {
+        return agenceMapper.toDtoList(agenceRepository.findAll());
     }
 
     @Override
     @Transactional
     public void supprimerAgence(Long idAgence) {
-        recupererAgence(idAgence);
+        findAgenceEntity(idAgence);
         agenceRepository.deleteById(idAgence);
+    }
+
+    private Agence findAgenceEntity(Long idAgence) {
+        return agenceRepository.findById(idAgence)
+                .orElseThrow(() -> new EntityNotFoundException("Agence introuvable : " + idAgence));
     }
 }

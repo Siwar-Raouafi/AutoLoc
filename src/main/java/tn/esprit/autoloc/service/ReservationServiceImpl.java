@@ -5,6 +5,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Reservation;
+import tn.esprit.autoloc.dto.ReservationDTO;
+import tn.esprit.autoloc.mapper.ReservationMapper;
 import tn.esprit.autoloc.repository.IReservationRepository;
 
 import java.util.List;
@@ -14,17 +16,18 @@ import java.util.List;
 public class ReservationServiceImpl implements IReservationService {
 
     private final IReservationRepository reservationRepository;
+    private final ReservationMapper reservationMapper;
 
     @Override
     @Transactional
-    public Reservation ajouterReservation(Reservation reservation) {
-        return reservationRepository.save(reservation);
+    public ReservationDTO ajouterReservation(Reservation reservation) {
+        return reservationMapper.toDto(reservationRepository.save(reservation));
     }
 
     @Override
     @Transactional
-    public Reservation modifierReservation(Long idReservation, Reservation reservation) {
-        Reservation existante = recupererReservation(idReservation);
+    public ReservationDTO modifierReservation(Long idReservation, Reservation reservation) {
+        Reservation existante = findReservationEntity(idReservation);
         existante.setDateDebut(reservation.getDateDebut());
         existante.setDateFin(reservation.getDateFin());
         existante.setStatut(reservation.getStatut());
@@ -34,26 +37,30 @@ public class ReservationServiceImpl implements IReservationService {
         if (reservation.getVehicule() != null) {
             existante.setVehicule(reservation.getVehicule());
         }
-        return reservationRepository.save(existante);
+        return reservationMapper.toDto(reservationRepository.save(existante));
     }
 
     @Override
     @Transactional(readOnly = true)
-    public Reservation recupererReservation(Long idReservation) {
-        return reservationRepository.findById(idReservation)
-                .orElseThrow(() -> new EntityNotFoundException("Reservation introuvable : " + idReservation));
+    public ReservationDTO recupererReservation(Long idReservation) {
+        return reservationMapper.toDto(findReservationEntity(idReservation));
     }
 
     @Override
     @Transactional(readOnly = true)
-    public List<Reservation> recupererToutesLesReservations() {
-        return reservationRepository.findAll();
+    public List<ReservationDTO> recupererToutesLesReservations() {
+        return reservationMapper.toDtoList(reservationRepository.findAll());
     }
 
     @Override
     @Transactional
     public void supprimerReservation(Long idReservation) {
-        recupererReservation(idReservation);
+        findReservationEntity(idReservation);
         reservationRepository.deleteById(idReservation);
+    }
+
+    private Reservation findReservationEntity(Long idReservation) {
+        return reservationRepository.findById(idReservation)
+                .orElseThrow(() -> new EntityNotFoundException("Reservation introuvable : " + idReservation));
     }
 }

@@ -4,11 +4,14 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tn.esprit.autoloc.domain.CategorieVehicule;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.dto.VehiculeDTO;
 import tn.esprit.autoloc.mapper.VehiculeMapper;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -64,6 +67,87 @@ public class VehiculeServiceImpl implements IVehiculeService {
         findVehiculeEntity(idVehicule);
         journalisationService.journaliser("Suppression du véhicule id=" + idVehicule);
         vehiculeRepository.deleteById(idVehicule);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> rechercherParMarque(String marque) {
+        return vehiculeMapper.toDtoList(vehiculeRepository.findByMarque(marque));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> rechercherParCategorie(CategorieVehicule categorie) {
+        return vehiculeMapper.toDtoList(vehiculeRepository.findByCategorie(categorie));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> rechercherVehiculesDisponibles() {
+        return vehiculeMapper.toDtoList(vehiculeRepository.findByStatut(StatutVehicule.DISPONIBLE));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> rechercherParMarqueContenant(String marque) {
+        return vehiculeMapper.toDtoList(vehiculeRepository.findByMarqueContaining(marque));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> rechercherParModeleCommencantPar(String modele) {
+        return vehiculeMapper.toDtoList(vehiculeRepository.findByModeleStartingWith(modele));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> rechercherParTarifSuperieurA(BigDecimal tarif) {
+        return vehiculeMapper.toDtoList(vehiculeRepository.findByTarifJournalierGreaterThan(tarif));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> rechercherParTarifInferieurA(BigDecimal tarif) {
+        return vehiculeMapper.toDtoList(vehiculeRepository.findByTarifJournalierLessThan(tarif));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> rechercherParTarifSuperieurOuEgalA(BigDecimal tarif) {
+        return vehiculeMapper.toDtoList(vehiculeRepository.findByTarifJournalierGreaterThanEqual(tarif));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> rechercherDisponiblesParMarque(String marque) {
+        return vehiculeMapper.toDtoList(
+                vehiculeRepository.findByMarqueAndStatut(marque, StatutVehicule.DISPONIBLE));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> rechercherSuvOuBerline() {
+        return vehiculeMapper.toDtoList(
+                vehiculeRepository.findByCategorieIn(List.of(CategorieVehicule.SUV, CategorieVehicule.BERLINE)));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> rechercherParMarqueEtTarifInferieurA(String marque, BigDecimal tarif) {
+        return vehiculeMapper.toDtoList(vehiculeRepository.findByMarqueAndTarifJournalierLessThan(marque, tarif));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> rechercherDisponiblesTriesParTarifAsc() {
+        return vehiculeMapper.toDtoList(
+                vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> rechercherTousTriesParTarifDesc() {
+        return vehiculeMapper.toDtoList(vehiculeRepository.findAllByOrderByTarifJournalierDesc());
     }
 
     private Vehicule findVehiculeEntity(Long idVehicule) {

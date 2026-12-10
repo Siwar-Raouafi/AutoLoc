@@ -3,6 +3,7 @@ package tn.esprit.autoloc.service;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.dto.ReservationDTO;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IReservationService {
@@ -15,4 +16,9 @@ public interface IReservationService {
     List<ReservationDTO> recupererToutesLesReservations();
 
     void supprimerReservation(Long idReservation);
+
+    // Atelier Keywords (Scénarios 14, 15)
+    List<ReservationDTO> rechercherApresDateDebut(LocalDate date);
+
+    List<ReservationDTO> rechercherAvantDateFin(LocalDate date);
 }

@@ -3,6 +3,7 @@ package tn.esprit.autoloc.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -10,6 +11,7 @@ import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.dto.ReservationDTO;
 import tn.esprit.autoloc.service.IReservationService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Tag(name = "Gestion Reservation")
@@ -49,5 +51,21 @@ public class ReservationRestController {
     public ResponseEntity<Void> supprimer(@PathVariable Long id) {
         reservationService.supprimerReservation(id);
         return ResponseEntity.noContent().build();
+    }
+
+    // --- Atelier Keywords ---
+
+    @Operation(description = "Scénario 14 : Rechercher les réservations dont la date de début est postérieure à une date donnée")
+    @GetMapping("/rechercher/apres-date-debut")
+    public List<ReservationDTO> rechercherApresDateDebut(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.rechercherApresDateDebut(date);
+    }
+
+    @Operation(description = "Scénario 15 : Rechercher les réservations dont la date de fin est antérieure à une date donnée")
+    @GetMapping("/rechercher/avant-date-fin")
+    public List<ReservationDTO> rechercherAvantDateFin(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.rechercherAvantDateFin(date);
     }
 }

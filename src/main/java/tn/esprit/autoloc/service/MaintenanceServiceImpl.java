@@ -9,6 +9,7 @@ import tn.esprit.autoloc.dto.MaintenanceDTO;
 import tn.esprit.autoloc.mapper.MaintenanceMapper;
 import tn.esprit.autoloc.repository.IMaintenanceRepository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -54,6 +55,12 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     public void supprimerMaintenance(Long idMaintenance) {
         findMaintenanceEntity(idMaintenance);
         maintenanceRepository.deleteById(idMaintenance);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<MaintenanceDTO> rechercherParDateFinEntre(LocalDate dateDebut, LocalDate dateFin) {
+        return maintenanceMapper.toDtoList(maintenanceRepository.findByDateFinBetween(dateDebut, dateFin));
     }
 
     private Maintenance findMaintenanceEntity(Long idMaintenance) {

@@ -9,6 +9,7 @@ import tn.esprit.autoloc.dto.ReservationDTO;
 import tn.esprit.autoloc.mapper.ReservationMapper;
 import tn.esprit.autoloc.repository.IReservationRepository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -57,6 +58,18 @@ public class ReservationServiceImpl implements IReservationService {
     public void supprimerReservation(Long idReservation) {
         findReservationEntity(idReservation);
         reservationRepository.deleteById(idReservation);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationDTO> rechercherApresDateDebut(LocalDate date) {
+        return reservationMapper.toDtoList(reservationRepository.findByDateDebutAfter(date));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationDTO> rechercherAvantDateFin(LocalDate date) {
+        return reservationMapper.toDtoList(reservationRepository.findByDateFinBefore(date));
     }
 
     private Reservation findReservationEntity(Long idReservation) {

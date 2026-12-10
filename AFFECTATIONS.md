@@ -71,3 +71,49 @@ Toutes les réponses des contrôleurs REST (les 9 contrôleurs CRUD + `Affectati
 ### Services et Contrôleurs mis à jour
 - Toutes les interfaces et implémentations de services (`I*Service`, `*ServiceImpl`, `IAffectationService`, `AffectationServiceImpl`) convertissent les entités via les mappers et retournent des DTOs.
 - Tous les contrôleurs REST (`*RestController`) exposent uniquement des DTOs en réponse.
+
+---
+
+## 5. Atelier Keywords Spring Data JPA (18 scénarios)
+
+Toutes les recherches utilisent **uniquement des méthodes dérivées Spring Data JPA** (aucun JPQL, aucun SQL natif) et retournent des **DTOs** via les services/contrôleurs existants.
+
+### Où les changements ont été faits
+- **Repositories** (`src/main/java/tn/esprit/autoloc/repository/`) :
+  - `IVehiculeRepository.java` (scénarios 1, 2, 3, 5, 6, 8, 9, 10, 11, 12, 13, 17, 18)
+  - `IAgenceRepository.java` (scénarios 4, 7)
+  - `IReservationRepository.java` (scénarios 14, 15)
+  - `IMaintenanceRepository.java` (scénario 16)
+- **Services** (`src/main/java/tn/esprit/autoloc/service/`) :
+  - `IVehiculeService.java` / `VehiculeServiceImpl.java`
+  - `IAgenceService.java` / `AgenceServiceImpl.java`
+  - `IReservationService.java` / `ReservationServiceImpl.java`
+  - `IMaintenanceService.java` / `MaintenanceServiceImpl.java`
+- **Contrôleurs REST** (`src/main/java/tn/esprit/autoloc/controller/`) :
+  - `VehiculeRestController.java` (`/api/vehicules/rechercher/...`)
+  - `AgenceRestController.java` (`/api/agences/rechercher/...`)
+  - `ReservationRestController.java` (`/api/reservations/rechercher/...`)
+  - `MaintenanceRestController.java` (`/api/maintenances/rechercher/...`)
+
+### Tableau des 18 scénarios
+
+| N° | Scénario | Méthode Repository | Endpoint (`GET /autoloc...`) |
+| :--- | :--- | :--- | :--- |
+| **1** | Véhicules d'une marque précise | `findByMarque(marque)` | `/api/vehicules/rechercher/marque?marque=...` |
+| **2** | Véhicules d'une catégorie donnée | `findByCategorie(categorie)` | `/api/vehicules/rechercher/categorie?categorie=...` |
+| **3** | Véhicules ayant le statut `DISPONIBLE` | `findByStatut(DISPONIBLE)` | `/api/vehicules/rechercher/disponibles` |
+| **4** | Agences situées dans une ville donnée | `findByVille(ville)` | `/api/agences/rechercher/ville?ville=...` |
+| **5** | Véhicules dont la marque contient une chaîne | `findByMarqueContaining(marque)` | `/api/vehicules/rechercher/marque-contient?marque=...` |
+| **6** | Véhicules dont le modèle commence par une chaîne | `findByModeleStartingWith(modele)` | `/api/vehicules/rechercher/modele-commence?modele=...` |
+| **7** | Agences dont le nom se termine par une chaîne | `findByNomEndingWith(suffixe)` | `/api/agences/rechercher/nom-termine?suffixe=...` |
+| **8** | Véhicules dont le tarif > 100 DT | `findByTarifJournalierGreaterThan(tarif)` | `/api/vehicules/rechercher/tarif-superieur?tarif=100` |
+| **9** | Véhicules dont le tarif < 50 DT | `findByTarifJournalierLessThan(tarif)` | `/api/vehicules/rechercher/tarif-inferieur?tarif=50` |
+| **10** | Véhicules dont le tarif ≥ 80 DT | `findByTarifJournalierGreaterThanEqual(tarif)` | `/api/vehicules/rechercher/tarif-superieur-egal?tarif=80` |
+| **11** | Véhicules d'une marque ET statut `DISPONIBLE` | `findByMarqueAndStatut(marque, DISPONIBLE)` | `/api/vehicules/rechercher/marque-disponibles?marque=...` |
+| **12** | Véhicules catégorie `SUV` OU `BERLINE` | `findByCategorieIn([SUV, BERLINE])` | `/api/vehicules/rechercher/suv-ou-berline` |
+| **13** | Véhicules d'une marque ET tarif < 100 DT | `findByMarqueAndTarifJournalierLessThan(marque, tarif)` | `/api/vehicules/rechercher/marque-tarif-inferieur?marque=...&tarif=100` |
+| **14** | Réservations avec `dateDebut` après une date | `findByDateDebutAfter(date)` | `/api/reservations/rechercher/apres-date-debut?date=YYYY-MM-DD` |
+| **15** | Réservations avec `dateFin` avant une date | `findByDateFinBefore(date)` | `/api/reservations/rechercher/avant-date-fin?date=YYYY-MM-DD` |
+| **16** | Maintenances avec `dateFin` entre deux dates | `findByDateFinBetween(dateDebut, dateFin)` | `/api/maintenances/rechercher/date-fin-entre?dateDebut=YYYY-MM-DD&dateFin=YYYY-MM-DD` |
+| **17** | Véhicules disponibles triés par tarif croissant | `findByStatutOrderByTarifJournalierAsc(DISPONIBLE)` | `/api/vehicules/rechercher/disponibles-tarif-asc` |
+| **18** | Véhicules triés par tarif décroissant | `findAllByOrderByTarifJournalierDesc()` | `/api/vehicules/rechercher/tarif-desc` |

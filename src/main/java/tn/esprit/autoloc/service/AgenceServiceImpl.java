@@ -54,6 +54,18 @@ public class AgenceServiceImpl implements IAgenceService {
         agenceRepository.deleteById(idAgence);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<AgenceDTO> rechercherParVille(String ville) {
+        return agenceMapper.toDtoList(agenceRepository.findByVille(ville));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<AgenceDTO> rechercherParNomTerminantPar(String suffixe) {
+        return agenceMapper.toDtoList(agenceRepository.findByNomEndingWith(suffixe));
+    }
+
     private Agence findAgenceEntity(Long idAgence) {
         return agenceRepository.findById(idAgence)
                 .orElseThrow(() -> new EntityNotFoundException("Agence introuvable : " + idAgence));

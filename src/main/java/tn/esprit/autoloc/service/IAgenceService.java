@@ -15,4 +15,9 @@ public interface IAgenceService {
     List<AgenceDTO> recupererToutesLesAgences();
 
     void supprimerAgence(Long idAgence);
+
+    // Atelier Keywords (Scénarios 4, 7)
+    List<AgenceDTO> rechercherParVille(String ville);
+
+    List<AgenceDTO> rechercherParNomTerminantPar(String suffixe);
 }

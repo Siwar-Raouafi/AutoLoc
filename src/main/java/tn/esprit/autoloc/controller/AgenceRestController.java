@@ -50,4 +50,18 @@ public class AgenceRestController {
         agenceService.supprimerAgence(id);
         return ResponseEntity.noContent().build();
     }
+
+    // --- Atelier Keywords ---
+
+    @Operation(description = "Scénario 4 : Rechercher les agences situées dans une ville donnée")
+    @GetMapping("/rechercher/ville")
+    public List<AgenceDTO> rechercherParVille(@RequestParam String ville) {
+        return agenceService.rechercherParVille(ville);
+    }
+
+    @Operation(description = "Scénario 7 : Rechercher les agences dont le nom se termine par une chaîne saisie")
+    @GetMapping("/rechercher/nom-termine")
+    public List<AgenceDTO> rechercherParNomTerminantPar(@RequestParam String suffixe) {
+        return agenceService.rechercherParNomTerminantPar(suffixe);
+    }
 }

@@ -14,4 +14,10 @@ public interface VehiculeMapper {
     VehiculeDTO toDto(Vehicule vehicule);
 
     List<VehiculeDTO> toDtoList(List<Vehicule> vehicules);
+
+    @Mapping(target = "agence", ignore = true)
+    @Mapping(target = "equipements", ignore = true)
+    @Mapping(target = "maintenances", ignore = true)
+    @Mapping(target = "reservations", ignore = true)
+    Vehicule toEntity(VehiculeDTO dto);
 }

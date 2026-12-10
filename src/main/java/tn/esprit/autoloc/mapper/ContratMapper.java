@@ -13,4 +13,8 @@ public interface ContratMapper {
     ContratDTO toDto(Contrat contrat);
 
     List<ContratDTO> toDtoList(List<Contrat> contrats);
+
+    @Mapping(target = "reservation", ignore = true)
+    @Mapping(target = "paiements", ignore = true)
+    Contrat toEntity(ContratDTO dto);
 }

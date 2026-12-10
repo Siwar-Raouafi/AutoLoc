@@ -4,9 +4,11 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.domain.Paiement;
 import tn.esprit.autoloc.dto.PaiementDTO;
 import tn.esprit.autoloc.mapper.PaiementMapper;
+import tn.esprit.autoloc.repository.IContratRepository;
 import tn.esprit.autoloc.repository.IPaiementRepository;
 
 import java.util.List;
@@ -16,23 +18,33 @@ import java.util.List;
 public class PaiementServiceImpl implements IPaiementService {
 
     private final IPaiementRepository paiementRepository;
+    private final IContratRepository contratRepository;
     private final PaiementMapper paiementMapper;
 
     @Override
     @Transactional
-    public PaiementDTO ajouterPaiement(Paiement paiement) {
+    public PaiementDTO ajouterPaiement(PaiementDTO paiementDTO) {
+        Paiement paiement = paiementMapper.toEntity(paiementDTO);
+        paiement.setIdPaiement(null);
+        if (paiementDTO.getIdContrat() != null) {
+            Contrat contrat = contratRepository.findById(paiementDTO.getIdContrat())
+                    .orElseThrow(() -> new EntityNotFoundException("Contrat introuvable : " + paiementDTO.getIdContrat()));
+            paiement.setContrat(contrat);
+        }
         return paiementMapper.toDto(paiementRepository.save(paiement));
     }
 
     @Override
     @Transactional
-    public PaiementDTO modifierPaiement(Long idPaiement, Paiement paiement) {
+    public PaiementDTO modifierPaiement(Long idPaiement, PaiementDTO paiementDTO) {
         Paiement existant = findPaiementEntity(idPaiement);
-        existant.setMontant(paiement.getMontant());
-        existant.setDatePaiement(paiement.getDatePaiement());
-        existant.setModePaiement(paiement.getModePaiement());
-        if (paiement.getContrat() != null) {
-            existant.setContrat(paiement.getContrat());
+        existant.setMontant(paiementDTO.getMontant());
+        existant.setDatePaiement(paiementDTO.getDatePaiement());
+        existant.setModePaiement(paiementDTO.getModePaiement());
+        if (paiementDTO.getIdContrat() != null) {
+            Contrat contrat = contratRepository.findById(paiementDTO.getIdContrat())
+                    .orElseThrow(() -> new EntityNotFoundException("Contrat introuvable : " + paiementDTO.getIdContrat()));
+            existant.setContrat(contrat);
         }
         return paiementMapper.toDto(paiementRepository.save(existant));
     }

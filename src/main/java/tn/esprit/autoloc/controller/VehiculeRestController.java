@@ -7,7 +7,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.CategorieVehicule;
-import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.dto.StatistiqueCountDTO;
 import tn.esprit.autoloc.dto.VehiculeDTO;
 import tn.esprit.autoloc.service.IVehiculeService;
@@ -25,9 +24,9 @@ public class VehiculeRestController {
 
     @Operation(description = "Ajouter un nouveau véhicule dans la base de données")
     @PostMapping
-    public ResponseEntity<VehiculeDTO> ajouter(@RequestBody Vehicule vehicule) {
+    public ResponseEntity<VehiculeDTO> ajouter(@RequestBody VehiculeDTO vehiculeDTO) {
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(vehiculeService.ajouterVehicule(vehicule));
+                .body(vehiculeService.ajouterVehicule(vehiculeDTO));
     }
 
     @Operation(description = "Récupérer tous les véhicules de la base de données")
@@ -44,8 +43,8 @@ public class VehiculeRestController {
 
     @Operation(description = "Modifier un véhicule existant")
     @PutMapping("/{id}")
-    public VehiculeDTO modifier(@PathVariable Long id, @RequestBody Vehicule vehicule) {
-        return vehiculeService.modifierVehicule(id, vehicule);
+    public VehiculeDTO modifier(@PathVariable Long id, @RequestBody VehiculeDTO vehiculeDTO) {
+        return vehiculeService.modifierVehicule(id, vehiculeDTO);
     }
 
     @Operation(description = "Supprimer un véhicule par son identifiant")

@@ -1,7 +1,6 @@
 package tn.esprit.autoloc.service;
 
 import tn.esprit.autoloc.domain.CategorieVehicule;
-import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.dto.StatistiqueCountDTO;
 import tn.esprit.autoloc.dto.VehiculeDTO;
 
@@ -9,9 +8,9 @@ import java.math.BigDecimal;
 import java.util.List;
 
 public interface IVehiculeService {
-    VehiculeDTO ajouterVehicule(Vehicule vehicule);
+    VehiculeDTO ajouterVehicule(VehiculeDTO vehiculeDTO);
 
-    VehiculeDTO modifierVehicule(Long idVehicule, Vehicule vehicule);
+    VehiculeDTO modifierVehicule(Long idVehicule, VehiculeDTO vehiculeDTO);
 
     VehiculeDTO recupererVehicule(Long idVehicule);
 

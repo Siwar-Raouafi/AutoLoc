@@ -4,9 +4,11 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Employe;
 import tn.esprit.autoloc.dto.EmployeDTO;
 import tn.esprit.autoloc.mapper.EmployeMapper;
+import tn.esprit.autoloc.repository.IAgenceRepository;
 import tn.esprit.autoloc.repository.IEmployeRepository;
 
 import java.util.List;
@@ -16,23 +18,33 @@ import java.util.List;
 public class EmployeServiceImpl implements IEmployeService {
 
     private final IEmployeRepository employeRepository;
+    private final IAgenceRepository agenceRepository;
     private final EmployeMapper employeMapper;
 
     @Override
     @Transactional
-    public EmployeDTO ajouterEmploye(Employe employe) {
+    public EmployeDTO ajouterEmploye(EmployeDTO employeDTO) {
+        Employe employe = employeMapper.toEntity(employeDTO);
+        employe.setIdEmploye(null);
+        if (employeDTO.getIdAgence() != null) {
+            Agence agence = agenceRepository.findById(employeDTO.getIdAgence())
+                    .orElseThrow(() -> new EntityNotFoundException("Agence introuvable : " + employeDTO.getIdAgence()));
+            employe.setAgence(agence);
+        }
         return employeMapper.toDto(employeRepository.save(employe));
     }
 
     @Override
     @Transactional
-    public EmployeDTO modifierEmploye(Long idEmploye, Employe employe) {
+    public EmployeDTO modifierEmploye(Long idEmploye, EmployeDTO employeDTO) {
         Employe existant = findEmployeEntity(idEmploye);
-        existant.setNom(employe.getNom());
-        existant.setPrenom(employe.getPrenom());
-        existant.setRole(employe.getRole());
-        if (employe.getAgence() != null) {
-            existant.setAgence(employe.getAgence());
+        existant.setNom(employeDTO.getNom());
+        existant.setPrenom(employeDTO.getPrenom());
+        existant.setRole(employeDTO.getRole());
+        if (employeDTO.getIdAgence() != null) {
+            Agence agence = agenceRepository.findById(employeDTO.getIdAgence())
+                    .orElseThrow(() -> new EntityNotFoundException("Agence introuvable : " + employeDTO.getIdAgence()));
+            existant.setAgence(agence);
         }
         return employeMapper.toDto(employeRepository.save(existant));
     }

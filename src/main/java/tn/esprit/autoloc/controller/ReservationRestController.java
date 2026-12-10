@@ -7,7 +7,6 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.dto.ReservationDTO;
 import tn.esprit.autoloc.dto.StatistiqueCountDTO;
 import tn.esprit.autoloc.service.IReservationService;
@@ -25,8 +24,8 @@ public class ReservationRestController {
 
     @Operation(description = "Ajouter une nouvelle réservation")
     @PostMapping
-    public ResponseEntity<ReservationDTO> ajouter(@RequestBody Reservation reservation) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(reservationService.ajouterReservation(reservation));
+    public ResponseEntity<ReservationDTO> ajouter(@RequestBody ReservationDTO reservationDTO) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(reservationService.ajouterReservation(reservationDTO));
     }
 
     @Operation(description = "Récupérer toutes les réservations")
@@ -43,8 +42,8 @@ public class ReservationRestController {
 
     @Operation(description = "Modifier une réservation existante")
     @PutMapping("/{id}")
-    public ReservationDTO modifier(@PathVariable Long id, @RequestBody Reservation reservation) {
-        return reservationService.modifierReservation(id, reservation);
+    public ReservationDTO modifier(@PathVariable Long id, @RequestBody ReservationDTO reservationDTO) {
+        return reservationService.modifierReservation(id, reservationDTO);
     }
 
     @Operation(description = "Supprimer une réservation par son identifiant")

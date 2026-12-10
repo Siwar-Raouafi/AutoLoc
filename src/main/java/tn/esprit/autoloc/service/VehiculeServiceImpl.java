@@ -4,12 +4,14 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.dto.StatistiqueCountDTO;
 import tn.esprit.autoloc.dto.VehiculeDTO;
 import tn.esprit.autoloc.mapper.VehiculeMapper;
+import tn.esprit.autoloc.repository.IAgenceRepository;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
 
 import java.math.BigDecimal;
@@ -20,13 +22,21 @@ import java.util.List;
 public class VehiculeServiceImpl implements IVehiculeService {
 
     private final IVehiculeRepository vehiculeRepository;
+    private final IAgenceRepository agenceRepository;
     private final VehiculeValidator vehiculeValidator;
     private final JournalisationService journalisationService;
     private final VehiculeMapper vehiculeMapper;
 
     @Override
     @Transactional
-    public VehiculeDTO ajouterVehicule(Vehicule vehicule) {
+    public VehiculeDTO ajouterVehicule(VehiculeDTO vehiculeDTO) {
+        Vehicule vehicule = vehiculeMapper.toEntity(vehiculeDTO);
+        vehicule.setIdVehicule(null);
+        if (vehiculeDTO.getIdAgence() != null) {
+            Agence agence = agenceRepository.findById(vehiculeDTO.getIdAgence())
+                    .orElseThrow(() -> new EntityNotFoundException("Agence introuvable : " + vehiculeDTO.getIdAgence()));
+            vehicule.setAgence(agence);
+        }
         vehiculeValidator.valider(vehicule);
         journalisationService.journaliser("Ajout du véhicule : " + vehicule.getImmatriculation());
         return vehiculeMapper.toDto(vehiculeRepository.save(vehicule));
@@ -34,18 +44,20 @@ public class VehiculeServiceImpl implements IVehiculeService {
 
     @Override
     @Transactional
-    public VehiculeDTO modifierVehicule(Long idVehicule, Vehicule vehicule) {
-        vehiculeValidator.valider(vehicule);
+    public VehiculeDTO modifierVehicule(Long idVehicule, VehiculeDTO vehiculeDTO) {
         Vehicule existant = findVehiculeEntity(idVehicule);
-        existant.setImmatriculation(vehicule.getImmatriculation());
-        existant.setMarque(vehicule.getMarque());
-        existant.setModele(vehicule.getModele());
-        existant.setCategorie(vehicule.getCategorie());
-        existant.setTarifJournalier(vehicule.getTarifJournalier());
-        existant.setStatut(vehicule.getStatut());
-        if (vehicule.getAgence() != null) {
-            existant.setAgence(vehicule.getAgence());
+        existant.setImmatriculation(vehiculeDTO.getImmatriculation());
+        existant.setMarque(vehiculeDTO.getMarque());
+        existant.setModele(vehiculeDTO.getModele());
+        existant.setCategorie(vehiculeDTO.getCategorie());
+        existant.setTarifJournalier(vehiculeDTO.getTarifJournalier());
+        existant.setStatut(vehiculeDTO.getStatut());
+        if (vehiculeDTO.getIdAgence() != null) {
+            Agence agence = agenceRepository.findById(vehiculeDTO.getIdAgence())
+                    .orElseThrow(() -> new EntityNotFoundException("Agence introuvable : " + vehiculeDTO.getIdAgence()));
+            existant.setAgence(agence);
         }
+        vehiculeValidator.valider(existant);
         journalisationService.journaliser("Modification du véhicule id=" + idVehicule);
         return vehiculeMapper.toDto(vehiculeRepository.save(existant));
     }

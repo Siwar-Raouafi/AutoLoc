@@ -9,6 +9,13 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class TarificationService {
 
+    private static final Map<String, String> BEAN_NAMES = Map.of(
+            "STANDARD", "standard",
+            "WEEKEND", "weekend",
+            "LONGUE_DUREE", "longueDuree",
+            "ENTREPRISE", "entreprise"
+    );
+
     private final Map<String, StrategieTarification> strategies;
 
     public double calculerTarif(String typeTarif, double tarifJournalier, int jours) {
@@ -22,7 +29,8 @@ public class TarificationService {
             throw new IllegalArgumentException("Le type de tarif est obligatoire");
         }
 
-        StrategieTarification strategie = strategies.get(typeTarif.trim().toUpperCase());
+        String beanName = BEAN_NAMES.get(typeTarif.trim().toUpperCase());
+        StrategieTarification strategie = beanName != null ? strategies.get(beanName) : null;
         if (strategie == null) {
             throw new IllegalArgumentException("Type de tarif inconnu : " + typeTarif);
         }

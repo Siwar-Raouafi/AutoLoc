@@ -6,7 +6,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.dto.AgenceDTO;
 import tn.esprit.autoloc.service.IAgenceService;
 
@@ -22,8 +21,8 @@ public class AgenceRestController {
 
     @Operation(description = "Ajouter une nouvelle agence")
     @PostMapping
-    public ResponseEntity<AgenceDTO> ajouter(@RequestBody Agence agence) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(agenceService.ajouterAgence(agence));
+    public ResponseEntity<AgenceDTO> ajouter(@RequestBody AgenceDTO agenceDTO) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(agenceService.ajouterAgence(agenceDTO));
     }
 
     @Operation(description = "Récupérer toutes les agences")
@@ -40,8 +39,8 @@ public class AgenceRestController {
 
     @Operation(description = "Modifier une agence existante")
     @PutMapping("/{id}")
-    public AgenceDTO modifier(@PathVariable Long id, @RequestBody Agence agence) {
-        return agenceService.modifierAgence(id, agence);
+    public AgenceDTO modifier(@PathVariable Long id, @RequestBody AgenceDTO agenceDTO) {
+        return agenceService.modifierAgence(id, agenceDTO);
     }
 
     @Operation(description = "Supprimer une agence par son identifiant")

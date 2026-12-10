@@ -5,9 +5,11 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Contrat;
+import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.dto.ContratDTO;
 import tn.esprit.autoloc.mapper.ContratMapper;
 import tn.esprit.autoloc.repository.IContratRepository;
+import tn.esprit.autoloc.repository.IReservationRepository;
 
 import java.util.List;
 
@@ -16,23 +18,33 @@ import java.util.List;
 public class ContratServiceImpl implements IContratService {
 
     private final IContratRepository contratRepository;
+    private final IReservationRepository reservationRepository;
     private final ContratMapper contratMapper;
 
     @Override
     @Transactional
-    public ContratDTO ajouterContrat(Contrat contrat) {
+    public ContratDTO ajouterContrat(ContratDTO contratDTO) {
+        Contrat contrat = contratMapper.toEntity(contratDTO);
+        contrat.setIdContrat(null);
+        if (contratDTO.getIdReservation() != null) {
+            Reservation reservation = reservationRepository.findById(contratDTO.getIdReservation())
+                    .orElseThrow(() -> new EntityNotFoundException("Reservation introuvable : " + contratDTO.getIdReservation()));
+            contrat.setReservation(reservation);
+        }
         return contratMapper.toDto(contratRepository.save(contrat));
     }
 
     @Override
     @Transactional
-    public ContratDTO modifierContrat(Long idContrat, Contrat contrat) {
+    public ContratDTO modifierContrat(Long idContrat, ContratDTO contratDTO) {
         Contrat existant = findContratEntity(idContrat);
-        existant.setDateSignature(contrat.getDateSignature());
-        existant.setMontantTotal(contrat.getMontantTotal());
-        existant.setValide(contrat.isValide());
-        if (contrat.getReservation() != null) {
-            existant.setReservation(contrat.getReservation());
+        existant.setDateSignature(contratDTO.getDateSignature());
+        existant.setMontantTotal(contratDTO.getMontantTotal());
+        existant.setValide(contratDTO.isValide());
+        if (contratDTO.getIdReservation() != null) {
+            Reservation reservation = reservationRepository.findById(contratDTO.getIdReservation())
+                    .orElseThrow(() -> new EntityNotFoundException("Reservation introuvable : " + contratDTO.getIdReservation()));
+            existant.setReservation(reservation);
         }
         return contratMapper.toDto(contratRepository.save(existant));
     }

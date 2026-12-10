@@ -6,7 +6,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.dto.ContratDTO;
 import tn.esprit.autoloc.service.IContratService;
 
@@ -22,8 +21,8 @@ public class ContratRestController {
 
     @Operation(description = "Ajouter un nouveau contrat")
     @PostMapping
-    public ResponseEntity<ContratDTO> ajouter(@RequestBody Contrat contrat) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(contratService.ajouterContrat(contrat));
+    public ResponseEntity<ContratDTO> ajouter(@RequestBody ContratDTO contratDTO) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(contratService.ajouterContrat(contratDTO));
     }
 
     @Operation(description = "Récupérer tous les contrats")
@@ -40,8 +39,8 @@ public class ContratRestController {
 
     @Operation(description = "Modifier un contrat existant")
     @PutMapping("/{id}")
-    public ContratDTO modifier(@PathVariable Long id, @RequestBody Contrat contrat) {
-        return contratService.modifierContrat(id, contrat);
+    public ContratDTO modifier(@PathVariable Long id, @RequestBody ContratDTO contratDTO) {
+        return contratService.modifierContrat(id, contratDTO);
     }
 
     @Operation(description = "Supprimer un contrat par son identifiant")

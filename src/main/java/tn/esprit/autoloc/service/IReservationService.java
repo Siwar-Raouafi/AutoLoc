@@ -1,6 +1,5 @@
 package tn.esprit.autoloc.service;
 
-import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.dto.ReservationDTO;
 import tn.esprit.autoloc.dto.StatistiqueCountDTO;
 
@@ -8,9 +7,9 @@ import java.time.LocalDate;
 import java.util.List;
 
 public interface IReservationService {
-    ReservationDTO ajouterReservation(Reservation reservation);
+    ReservationDTO ajouterReservation(ReservationDTO reservationDTO);
 
-    ReservationDTO modifierReservation(Long idReservation, Reservation reservation);
+    ReservationDTO modifierReservation(Long idReservation, ReservationDTO reservationDTO);
 
     ReservationDTO recupererReservation(Long idReservation);
 

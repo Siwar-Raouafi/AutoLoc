@@ -6,7 +6,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Employe;
 import tn.esprit.autoloc.dto.EmployeDTO;
 import tn.esprit.autoloc.service.IEmployeService;
 
@@ -22,8 +21,8 @@ public class EmployeRestController {
 
     @Operation(description = "Ajouter un nouvel employé")
     @PostMapping
-    public ResponseEntity<EmployeDTO> ajouter(@RequestBody Employe employe) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(employeService.ajouterEmploye(employe));
+    public ResponseEntity<EmployeDTO> ajouter(@RequestBody EmployeDTO employeDTO) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(employeService.ajouterEmploye(employeDTO));
     }
 
     @Operation(description = "Récupérer tous les employés")
@@ -40,8 +39,8 @@ public class EmployeRestController {
 
     @Operation(description = "Modifier un employé existant")
     @PutMapping("/{id}")
-    public EmployeDTO modifier(@PathVariable Long id, @RequestBody Employe employe) {
-        return employeService.modifierEmploye(id, employe);
+    public EmployeDTO modifier(@PathVariable Long id, @RequestBody EmployeDTO employeDTO) {
+        return employeService.modifierEmploye(id, employeDTO);
     }
 
     @Operation(description = "Supprimer un employé par son identifiant")

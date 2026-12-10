@@ -1,15 +1,14 @@
 package tn.esprit.autoloc.service;
 
-import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.dto.MaintenanceDTO;
 
 import java.time.LocalDate;
 import java.util.List;
 
 public interface IMaintenanceService {
-    MaintenanceDTO ajouterMaintenance(Maintenance maintenance);
+    MaintenanceDTO ajouterMaintenance(MaintenanceDTO maintenanceDTO);
 
-    MaintenanceDTO modifierMaintenance(Long idMaintenance, Maintenance maintenance);
+    MaintenanceDTO modifierMaintenance(Long idMaintenance, MaintenanceDTO maintenanceDTO);
 
     MaintenanceDTO recupererMaintenance(Long idMaintenance);
 

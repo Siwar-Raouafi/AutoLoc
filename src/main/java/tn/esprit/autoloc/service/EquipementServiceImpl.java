@@ -20,15 +20,17 @@ public class EquipementServiceImpl implements IEquipementService {
 
     @Override
     @Transactional
-    public EquipementDTO ajouterEquipement(Equipement equipement) {
+    public EquipementDTO ajouterEquipement(EquipementDTO equipementDTO) {
+        Equipement equipement = equipementMapper.toEntity(equipementDTO);
+        equipement.setIdEquipement(null);
         return equipementMapper.toDto(equipementRepository.save(equipement));
     }
 
     @Override
     @Transactional
-    public EquipementDTO modifierEquipement(Long idEquipement, Equipement equipement) {
+    public EquipementDTO modifierEquipement(Long idEquipement, EquipementDTO equipementDTO) {
         Equipement existant = findEquipementEntity(idEquipement);
-        existant.setLibelle(equipement.getLibelle());
+        existant.setLibelle(equipementDTO.getLibelle());
         return equipementMapper.toDto(equipementRepository.save(existant));
     }
 

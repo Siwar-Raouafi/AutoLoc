@@ -1,14 +1,13 @@
 package tn.esprit.autoloc.service;
 
-import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.dto.AgenceDTO;
 
 import java.util.List;
 
 public interface IAgenceService {
-    AgenceDTO ajouterAgence(Agence agence);
+    AgenceDTO ajouterAgence(AgenceDTO agenceDTO);
 
-    AgenceDTO modifierAgence(Long idAgence, Agence agence);
+    AgenceDTO modifierAgence(Long idAgence, AgenceDTO agenceDTO);
 
     AgenceDTO recupererAgence(Long idAgence);
 

@@ -14,4 +14,7 @@ public interface EmployeMapper {
     EmployeDTO toDto(Employe employe);
 
     List<EmployeDTO> toDtoList(List<Employe> employes);
+
+    @Mapping(target = "agence", ignore = true)
+    Employe toEntity(EmployeDTO dto);
 }

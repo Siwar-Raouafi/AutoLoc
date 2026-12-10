@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Client;
 import tn.esprit.autoloc.dto.ClientDTO;
+import tn.esprit.autoloc.dto.ClientRequestDTO;
 import tn.esprit.autoloc.mapper.ClientMapper;
 import tn.esprit.autoloc.repository.IClientRepository;
 
@@ -20,20 +21,21 @@ public class ClientServiceImpl implements IClientService {
 
     @Override
     @Transactional
-    public ClientDTO ajouterClient(Client client) {
+    public ClientDTO ajouterClient(ClientRequestDTO clientDTO) {
+        Client client = clientMapper.toEntity(clientDTO);
         return clientMapper.toDto(clientRepository.save(client));
     }
 
     @Override
     @Transactional
-    public ClientDTO modifierClient(Long idClient, Client client) {
+    public ClientDTO modifierClient(Long idClient, ClientRequestDTO clientDTO) {
         Client existant = findClientEntity(idClient);
-        existant.setNom(client.getNom());
-        existant.setPrenom(client.getPrenom());
-        existant.setEmail(client.getEmail());
-        existant.setTelephone(client.getTelephone());
-        existant.setNumPermis(client.getNumPermis());
-        existant.setDateInscription(client.getDateInscription());
+        existant.setNom(clientDTO.getNom());
+        existant.setPrenom(clientDTO.getPrenom());
+        existant.setEmail(clientDTO.getEmail());
+        existant.setTelephone(clientDTO.getTelephone());
+        existant.setNumPermis(clientDTO.getNumPermis());
+        existant.setDateInscription(clientDTO.getDateInscription());
         return clientMapper.toDto(clientRepository.save(existant));
     }
 

@@ -6,8 +6,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Client;
 import tn.esprit.autoloc.dto.ClientDTO;
+import tn.esprit.autoloc.dto.ClientRequestDTO;
 import tn.esprit.autoloc.service.IClientService;
 
 import java.util.List;
@@ -22,8 +22,8 @@ public class ClientRestController {
 
     @Operation(description = "Ajouter un nouveau client")
     @PostMapping
-    public ResponseEntity<ClientDTO> ajouter(@RequestBody Client client) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(clientService.ajouterClient(client));
+    public ResponseEntity<ClientDTO> ajouter(@RequestBody ClientRequestDTO clientDTO) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(clientService.ajouterClient(clientDTO));
     }
 
     @Operation(description = "Récupérer tous les clients")
@@ -40,8 +40,8 @@ public class ClientRestController {
 
     @Operation(description = "Modifier un client existant")
     @PutMapping("/{id}")
-    public ClientDTO modifier(@PathVariable Long id, @RequestBody Client client) {
-        return clientService.modifierClient(id, client);
+    public ClientDTO modifier(@PathVariable Long id, @RequestBody ClientRequestDTO clientDTO) {
+        return clientService.modifierClient(id, clientDTO);
     }
 
     @Operation(description = "Supprimer un client par son identifiant")

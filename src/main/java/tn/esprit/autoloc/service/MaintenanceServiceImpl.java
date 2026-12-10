@@ -5,9 +5,11 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Maintenance;
+import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.dto.MaintenanceDTO;
 import tn.esprit.autoloc.mapper.MaintenanceMapper;
 import tn.esprit.autoloc.repository.IMaintenanceRepository;
+import tn.esprit.autoloc.repository.IVehiculeRepository;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -17,23 +19,33 @@ import java.util.List;
 public class MaintenanceServiceImpl implements IMaintenanceService {
 
     private final IMaintenanceRepository maintenanceRepository;
+    private final IVehiculeRepository vehiculeRepository;
     private final MaintenanceMapper maintenanceMapper;
 
     @Override
     @Transactional
-    public MaintenanceDTO ajouterMaintenance(Maintenance maintenance) {
+    public MaintenanceDTO ajouterMaintenance(MaintenanceDTO maintenanceDTO) {
+        Maintenance maintenance = maintenanceMapper.toEntity(maintenanceDTO);
+        maintenance.setIdMaintenance(null);
+        if (maintenanceDTO.getIdVehicule() != null) {
+            Vehicule vehicule = vehiculeRepository.findById(maintenanceDTO.getIdVehicule())
+                    .orElseThrow(() -> new EntityNotFoundException("Vehicule introuvable : " + maintenanceDTO.getIdVehicule()));
+            maintenance.setVehicule(vehicule);
+        }
         return maintenanceMapper.toDto(maintenanceRepository.save(maintenance));
     }
 
     @Override
     @Transactional
-    public MaintenanceDTO modifierMaintenance(Long idMaintenance, Maintenance maintenance) {
+    public MaintenanceDTO modifierMaintenance(Long idMaintenance, MaintenanceDTO maintenanceDTO) {
         Maintenance existante = findMaintenanceEntity(idMaintenance);
-        existante.setDateDebut(maintenance.getDateDebut());
-        existante.setDateFin(maintenance.getDateFin());
-        existante.setDescription(maintenance.getDescription());
-        if (maintenance.getVehicule() != null) {
-            existante.setVehicule(maintenance.getVehicule());
+        existante.setDateDebut(maintenanceDTO.getDateDebut());
+        existante.setDateFin(maintenanceDTO.getDateFin());
+        existante.setDescription(maintenanceDTO.getDescription());
+        if (maintenanceDTO.getIdVehicule() != null) {
+            Vehicule vehicule = vehiculeRepository.findById(maintenanceDTO.getIdVehicule())
+                    .orElseThrow(() -> new EntityNotFoundException("Vehicule introuvable : " + maintenanceDTO.getIdVehicule()));
+            existante.setVehicule(vehicule);
         }
         return maintenanceMapper.toDto(maintenanceRepository.save(existante));
     }

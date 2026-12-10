@@ -7,7 +7,6 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.dto.MaintenanceDTO;
 import tn.esprit.autoloc.service.IMaintenanceService;
 
@@ -24,8 +23,8 @@ public class MaintenanceRestController {
 
     @Operation(description = "Ajouter une nouvelle maintenance")
     @PostMapping
-    public ResponseEntity<MaintenanceDTO> ajouter(@RequestBody Maintenance maintenance) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(maintenanceService.ajouterMaintenance(maintenance));
+    public ResponseEntity<MaintenanceDTO> ajouter(@RequestBody MaintenanceDTO maintenanceDTO) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(maintenanceService.ajouterMaintenance(maintenanceDTO));
     }
 
     @Operation(description = "Récupérer toutes les maintenances")
@@ -42,8 +41,8 @@ public class MaintenanceRestController {
 
     @Operation(description = "Modifier une maintenance existante")
     @PutMapping("/{id}")
-    public MaintenanceDTO modifier(@PathVariable Long id, @RequestBody Maintenance maintenance) {
-        return maintenanceService.modifierMaintenance(id, maintenance);
+    public MaintenanceDTO modifier(@PathVariable Long id, @RequestBody MaintenanceDTO maintenanceDTO) {
+        return maintenanceService.modifierMaintenance(id, maintenanceDTO);
     }
 
     @Operation(description = "Supprimer une maintenance par son identifiant")

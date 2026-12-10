@@ -13,4 +13,7 @@ public interface PaiementMapper {
     PaiementDTO toDto(Paiement paiement);
 
     List<PaiementDTO> toDtoList(List<Paiement> paiements);
+
+    @Mapping(target = "contrat", ignore = true)
+    Paiement toEntity(PaiementDTO dto);
 }

@@ -16,4 +16,9 @@ public interface ReservationMapper {
     ReservationDTO toDto(Reservation reservation);
 
     List<ReservationDTO> toDtoList(List<Reservation> reservations);
+
+    @Mapping(target = "client", ignore = true)
+    @Mapping(target = "vehicule", ignore = true)
+    @Mapping(target = "contrat", ignore = true)
+    Reservation toEntity(ReservationDTO dto);
 }

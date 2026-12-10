@@ -2,7 +2,7 @@ package tn.esprit.autoloc.service.tarification;
 
 import org.springframework.stereotype.Component;
 
-@Component("ENTREPRISE")
+@Component("entreprise")
 public class TarificationEntreprise implements StrategieTarification {
     @Override
     public double calculer(double tarifJournalier, int jours) {

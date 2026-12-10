@@ -20,18 +20,20 @@ public class AgenceServiceImpl implements IAgenceService {
 
     @Override
     @Transactional
-    public AgenceDTO ajouterAgence(Agence agence) {
+    public AgenceDTO ajouterAgence(AgenceDTO agenceDTO) {
+        Agence agence = agenceMapper.toEntity(agenceDTO);
+        agence.setIdAgence(null);
         return agenceMapper.toDto(agenceRepository.save(agence));
     }
 
     @Override
     @Transactional
-    public AgenceDTO modifierAgence(Long idAgence, Agence agence) {
+    public AgenceDTO modifierAgence(Long idAgence, AgenceDTO agenceDTO) {
         Agence existante = findAgenceEntity(idAgence);
-        existante.setNom(agence.getNom());
-        existante.setVille(agence.getVille());
-        existante.setAdresse(agence.getAdresse());
-        existante.setTelephone(agence.getTelephone());
+        existante.setNom(agenceDTO.getNom());
+        existante.setVille(agenceDTO.getVille());
+        existante.setAdresse(agenceDTO.getAdresse());
+        existante.setTelephone(agenceDTO.getTelephone());
         return agenceMapper.toDto(agenceRepository.save(existante));
     }
 

@@ -14,4 +14,7 @@ public interface MaintenanceMapper {
     MaintenanceDTO toDto(Maintenance maintenance);
 
     List<MaintenanceDTO> toDtoList(List<Maintenance> maintenances);
+
+    @Mapping(target = "vehicule", ignore = true)
+    Maintenance toEntity(MaintenanceDTO dto);
 }

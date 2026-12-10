@@ -1,14 +1,13 @@
 package tn.esprit.autoloc.service;
 
-import tn.esprit.autoloc.domain.Employe;
 import tn.esprit.autoloc.dto.EmployeDTO;
 
 import java.util.List;
 
 public interface IEmployeService {
-    EmployeDTO ajouterEmploye(Employe employe);
+    EmployeDTO ajouterEmploye(EmployeDTO employeDTO);
 
-    EmployeDTO modifierEmploye(Long idEmploye, Employe employe);
+    EmployeDTO modifierEmploye(Long idEmploye, EmployeDTO employeDTO);
 
     EmployeDTO recupererEmploye(Long idEmploye);
 

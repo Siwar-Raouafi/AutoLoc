@@ -1,14 +1,13 @@
 package tn.esprit.autoloc.service;
 
-import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.dto.ContratDTO;
 
 import java.util.List;
 
 public interface IContratService {
-    ContratDTO ajouterContrat(Contrat contrat);
+    ContratDTO ajouterContrat(ContratDTO contratDTO);
 
-    ContratDTO modifierContrat(Long idContrat, Contrat contrat);
+    ContratDTO modifierContrat(Long idContrat, ContratDTO contratDTO);
 
     ContratDTO recupererContrat(Long idContrat);
 

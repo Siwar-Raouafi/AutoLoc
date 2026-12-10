@@ -6,7 +6,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.dto.EquipementDTO;
 import tn.esprit.autoloc.service.IEquipementService;
 
@@ -22,8 +21,8 @@ public class EquipementRestController {
 
     @Operation(description = "Ajouter un nouvel équipement")
     @PostMapping
-    public ResponseEntity<EquipementDTO> ajouter(@RequestBody Equipement equipement) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(equipementService.ajouterEquipement(equipement));
+    public ResponseEntity<EquipementDTO> ajouter(@RequestBody EquipementDTO equipementDTO) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(equipementService.ajouterEquipement(equipementDTO));
     }
 
     @Operation(description = "Récupérer tous les équipements")
@@ -40,8 +39,8 @@ public class EquipementRestController {
 
     @Operation(description = "Modifier un équipement existant")
     @PutMapping("/{id}")
-    public EquipementDTO modifier(@PathVariable Long id, @RequestBody Equipement equipement) {
-        return equipementService.modifierEquipement(id, equipement);
+    public EquipementDTO modifier(@PathVariable Long id, @RequestBody EquipementDTO equipementDTO) {
+        return equipementService.modifierEquipement(id, equipementDTO);
     }
 
     @Operation(description = "Supprimer un équipement par son identifiant")

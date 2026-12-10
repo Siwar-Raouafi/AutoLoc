@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.dto.ReservationDTO;
+import tn.esprit.autoloc.dto.StatistiqueCountDTO;
 import tn.esprit.autoloc.service.IReservationService;
 
 import java.time.LocalDate;
@@ -67,5 +68,19 @@ public class ReservationRestController {
     public List<ReservationDTO> rechercherAvantDateFin(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         return reservationService.rechercherAvantDateFin(date);
+    }
+
+    // --- Atelier JPQL ---
+
+    @Operation(description = "JPQL : Afficher les réservations effectuées par un client")
+    @GetMapping("/client/{idClient}")
+    public List<ReservationDTO> getReservationsByClient(@PathVariable Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
+    }
+
+    @Operation(description = "JPQL : Compter le nombre de réservations effectuées par chaque client")
+    @GetMapping("/statistiques/par-client")
+    public List<StatistiqueCountDTO> countReservationsByClient() {
+        return reservationService.countReservationsByClient();
     }
 }

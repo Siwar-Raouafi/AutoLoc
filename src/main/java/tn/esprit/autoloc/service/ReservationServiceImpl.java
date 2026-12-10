@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.dto.ReservationDTO;
+import tn.esprit.autoloc.dto.StatistiqueCountDTO;
 import tn.esprit.autoloc.mapper.ReservationMapper;
 import tn.esprit.autoloc.repository.IReservationRepository;
 
@@ -70,6 +71,23 @@ public class ReservationServiceImpl implements IReservationService {
     @Transactional(readOnly = true)
     public List<ReservationDTO> rechercherAvantDateFin(LocalDate date) {
         return reservationMapper.toDtoList(reservationRepository.findByDateFinBefore(date));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationDTO> getReservationsByClient(Long idClient) {
+        return reservationMapper.toDtoList(reservationRepository.getReservationsByClient(idClient));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<StatistiqueCountDTO> countReservationsByClient() {
+        return reservationRepository.countReservationsByClient().stream()
+                .map(row -> new StatistiqueCountDTO(
+                        ((Number) row[0]).longValue(),
+                        (String) row[1],
+                        ((Number) row[2]).longValue()))
+                .toList();
     }
 
     private Reservation findReservationEntity(Long idReservation) {

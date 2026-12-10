@@ -7,6 +7,7 @@ import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.dto.StatistiqueCountDTO;
 import tn.esprit.autoloc.dto.VehiculeDTO;
 import tn.esprit.autoloc.mapper.VehiculeMapper;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
@@ -148,6 +149,23 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Transactional(readOnly = true)
     public List<VehiculeDTO> rechercherTousTriesParTarifDesc() {
         return vehiculeMapper.toDtoList(vehiculeRepository.findAllByOrderByTarifJournalierDesc());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> getVehiculesByAgence(Long idAgence) {
+        return vehiculeMapper.toDtoList(vehiculeRepository.getVehiculesByAgence(idAgence));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<StatistiqueCountDTO> countVehiculesByAgence() {
+        return vehiculeRepository.countVehiculesByAgence().stream()
+                .map(row -> new StatistiqueCountDTO(
+                        ((Number) row[0]).longValue(),
+                        (String) row[1],
+                        ((Number) row[2]).longValue()))
+                .toList();
     }
 
     private Vehicule findVehiculeEntity(Long idVehicule) {

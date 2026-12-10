@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.dto.StatistiqueCountDTO;
 import tn.esprit.autoloc.dto.VehiculeDTO;
 import tn.esprit.autoloc.service.IVehiculeService;
 
@@ -134,5 +135,19 @@ public class VehiculeRestController {
     @GetMapping("/rechercher/tarif-desc")
     public List<VehiculeDTO> rechercherTousTriesParTarifDesc() {
         return vehiculeService.rechercherTousTriesParTarifDesc();
+    }
+
+    // --- Atelier JPQL ---
+
+    @Operation(description = "JPQL : Afficher les véhicules appartenant à une agence donnée")
+    @GetMapping("/agence/{idAgence}")
+    public List<VehiculeDTO> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
+    }
+
+    @Operation(description = "JPQL : Compter le nombre de véhicules de chaque agence")
+    @GetMapping("/statistiques/par-agence")
+    public List<StatistiqueCountDTO> countVehiculesByAgence() {
+        return vehiculeService.countVehiculesByAgence();
     }
 }

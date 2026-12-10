@@ -117,3 +117,18 @@ Toutes les recherches utilisent **uniquement des méthodes dérivées Spring Dat
 | **16** | Maintenances avec `dateFin` entre deux dates | `findByDateFinBetween(dateDebut, dateFin)` | `/api/maintenances/rechercher/date-fin-entre?dateDebut=YYYY-MM-DD&dateFin=YYYY-MM-DD` |
 | **17** | Véhicules disponibles triés par tarif croissant | `findByStatutOrderByTarifJournalierAsc(DISPONIBLE)` | `/api/vehicules/rechercher/disponibles-tarif-asc` |
 | **18** | Véhicules triés par tarif décroissant | `findAllByOrderByTarifJournalierDesc()` | `/api/vehicules/rechercher/tarif-desc` |
+
+---
+
+## 6. Atelier JPQL (`@Query`)
+
+Les 4 requêtes JPQL de l'atelier ont été ajoutées dans `IVehiculeRepository` et `IReservationRepository`, puis exposées via les services et contrôleurs existants avec retour en **DTO** (`VehiculeDTO`, `ReservationDTO` et `StatistiqueCountDTO`).
+
+- **Nouveau DTO** : `src/main/java/tn/esprit/autoloc/dto/StatistiqueCountDTO.java` (`id`, `libelle`, `nombre`)
+
+| Besoin | Méthode Repository (`@Query` JPQL) | Endpoint (`GET /autoloc...`) |
+| :--- | :--- | :--- |
+| Véhicules d'une agence donnée | `getVehiculesByAgence(Long idAgence)` | `/api/vehicules/agence/{idAgence}` |
+| Réservations effectuées par un client | `getReservationsByClient(Long idClient)` | `/api/reservations/client/{idClient}` |
+| Nombre de véhicules par agence | `countVehiculesByAgence()` | `/api/vehicules/statistiques/par-agence` |
+| Nombre de réservations par client | `countReservationsByClient()` | `/api/reservations/statistiques/par-client` |
